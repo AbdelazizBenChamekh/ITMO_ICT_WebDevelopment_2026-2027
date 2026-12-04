@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -668,6 +668,88 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr3/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -954,182 +1036,182 @@
 <h2 id="1-udp">Практическое задание 1. Обмен сообщениями по UDP</h2>
 <p><strong>Протокол:</strong> UDP (<code>socket.SOCK_DGRAM</code>) — протокол без установления соединения. Клиент отправляет датаграмму методом <code>sendto()</code>, указывая адрес получателя при каждой отправке. Сервер принимает данные методом <code>recvfrom()</code>, который также возвращает адрес отправителя, необходимый для ответа.</p>
 <h3 id="serverpy">Сервер (<code>server.py</code>)</h3>
-<pre><code class="language-python">import socket
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 5000
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5000</span>
 
-def main():
-    server_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    server_socket.bind((HOST, PORT))
-    print(f&quot;[SERVER] Listening on {HOST}:{PORT} (UDP)&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">server_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Listening on </span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2"> (UDP)"</span><span class="p">)</span>
 
-    data, client_address = server_socket.recvfrom(1024)
-    message = data.decode()
-    print(f&quot;[SERVER] Received from {client_address}: {message}&quot;)
+    <span class="n">data</span><span class="p">,</span> <span class="n">client_address</span> <span class="o">=</span> <span class="n">server_socket</span><span class="o">.</span><span class="n">recvfrom</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Received from </span><span class="si">{</span><span class="n">client_address</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    reply = &quot;Hello, client&quot;
-    server_socket.sendto(reply.encode(), client_address)
-    print(f&quot;[SERVER] Sent reply: {reply}&quot;)
+    <span class="n">reply</span> <span class="o">=</span> <span class="s2">"Hello, client"</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">sendto</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">client_address</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Sent reply: </span><span class="si">{</span><span class="n">reply</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    server_socket.close()
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="clientpy">Клиент (<code>client.py</code>)</h3>
-<pre><code class="language-python">import socket
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 
-SERVER_HOST = &quot;127.0.0.1&quot;
-SERVER_PORT = 5000
+<span class="n">SERVER_HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">SERVER_PORT</span> <span class="o">=</span> <span class="mi">5000</span>
 
-def main():
-    client_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">client_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">)</span>
 
-    message = &quot;Hello, server&quot;
-    client_socket.sendto(message.encode(), (SERVER_HOST, SERVER_PORT))
-    print(f&quot;[CLIENT] Sent: {message}&quot;)
+    <span class="n">message</span> <span class="o">=</span> <span class="s2">"Hello, server"</span>
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">sendto</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="p">(</span><span class="n">SERVER_HOST</span><span class="p">,</span> <span class="n">SERVER_PORT</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[CLIENT] Sent: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    data, server_address = client_socket.recvfrom(1024)
-    print(f&quot;[CLIENT] Received from {server_address}: {data.decode()}&quot;)
+    <span class="n">data</span><span class="p">,</span> <span class="n">server_address</span> <span class="o">=</span> <span class="n">client_socket</span><span class="o">.</span><span class="n">recvfrom</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[CLIENT] Received from </span><span class="si">{</span><span class="n">server_address</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    client_socket.close()
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="_1">Пример работы в терминале</h3>
-<pre><code>[SERVER] Listening on 127.0.0.1:5000 (UDP)
+<div class="highlight"><pre><span></span><code>[SERVER] Listening on 127.0.0.1:5000 (UDP)
 [SERVER] Received from ('127.0.0.1', 58717): Hello, server
 [SERVER] Sent reply: Hello, client
-</code></pre>
-<pre><code>[CLIENT] Sent: Hello, server
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>[CLIENT] Sent: Hello, server
 [CLIENT] Received from ('127.0.0.1', 5000): Hello, client
-</code></pre>
+</code></pre></div>
 <p><img alt="Task 1 UDP" src="../task1_udp.png" /></p>
 <hr />
 <h2 id="2-tcp-4">Практическое задание 2. Вычисления через TCP (Вариант 4 — площадь параллелограмма)</h2>
 <p><strong>Протокол:</strong> TCP (<code>socket.SOCK_STREAM</code>) — протокол с установлением соединения. Перед обменом данными клиент выполняет <code>connect()</code>, а сервер — <code>accept()</code>, после чего гарантируется доставка и порядок байт.</p>
 <p><strong>Формула:</strong> площадь параллелограмма = основание × высота.</p>
 <h3 id="serverpy_1">Сервер (<code>server.py</code>)</h3>
-<pre><code class="language-python">import socket
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 5001
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5001</span>
 
-def compute_parallelogram_area(base: float, height: float) -&gt; float:
-    return base * height
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_parallelogram_area</span><span class="p">(</span><span class="n">base</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">base</span> <span class="o">*</span> <span class="n">height</span>
 
-def main():
-    server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    server_socket.bind((HOST, PORT))
-    server_socket.listen(1)
-    print(f&quot;[SERVER] Listening on {HOST}:{PORT} (TCP)&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">server_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Listening on </span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2"> (TCP)"</span><span class="p">)</span>
 
-    conn, addr = server_socket.accept()
-    print(f&quot;[SERVER] Connection established with {addr}&quot;)
+    <span class="n">conn</span><span class="p">,</span> <span class="n">addr</span> <span class="o">=</span> <span class="n">server_socket</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Connection established with </span><span class="si">{</span><span class="n">addr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    with conn:
-        data = conn.recv(1024).decode()
-        base_str, height_str = data.split(&quot;,&quot;)
-        base, height = float(base_str), float(height_str)
+    <span class="k">with</span> <span class="n">conn</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+        <span class="n">base_str</span><span class="p">,</span> <span class="n">height_str</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+        <span class="n">base</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">base_str</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">height_str</span><span class="p">)</span>
 
-        area = compute_parallelogram_area(base, height)
-        print(f&quot;[SERVER] Computed area = {area}&quot;)
-        conn.sendall(str(area).encode())
+        <span class="n">area</span> <span class="o">=</span> <span class="n">compute_parallelogram_area</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Computed area = </span><span class="si">{</span><span class="n">area</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">area</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
 
-    server_socket.close()
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="clientpy_1">Клиент (<code>client.py</code>)</h3>
-<pre><code class="language-python">import socket
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 
-SERVER_HOST = &quot;127.0.0.1&quot;
-SERVER_PORT = 5001
+<span class="n">SERVER_HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">SERVER_PORT</span> <span class="o">=</span> <span class="mi">5001</span>
 
-def main():
-    client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    client_socket.connect((SERVER_HOST, SERVER_PORT))
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">client_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">connect</span><span class="p">((</span><span class="n">SERVER_HOST</span><span class="p">,</span> <span class="n">SERVER_PORT</span><span class="p">))</span>
 
-    base = float(input(&quot;Enter base of the parallelogram: &quot;))
-    height = float(input(&quot;Enter height of the parallelogram: &quot;))
+    <span class="n">base</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter base of the parallelogram: "</span><span class="p">))</span>
+    <span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter height of the parallelogram: "</span><span class="p">))</span>
 
-    message = f&quot;{base},{height}&quot;
-    client_socket.sendall(message.encode())
+    <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
 
-    data = client_socket.recv(1024).decode()
-    print(f&quot;[CLIENT] Area received from server: {data}&quot;)
+    <span class="n">data</span> <span class="o">=</span> <span class="n">client_socket</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[CLIENT] Area received from server: </span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    client_socket.close()
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="_2">Пример работы в терминале</h3>
 <p>Ввод: основание = 6, высота = 3.5</p>
-<pre><code>[SERVER] Listening on 127.0.0.1:5001 (TCP)
+<div class="highlight"><pre><span></span><code>[SERVER] Listening on 127.0.0.1:5001 (TCP)
 [SERVER] Connection established with ('127.0.0.1', 44488)
 [SERVER] Received raw: 6.0,3.5
 [SERVER] Computed area = 21.0
-</code></pre>
-<pre><code>[CLIENT] Connected to 127.0.0.1:5001
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>[CLIENT] Connected to 127.0.0.1:5001
 Enter base of the parallelogram: 6
 Enter height of the parallelogram: 3.5
 [CLIENT] Area received from server: 21.0
-</code></pre>
+</code></pre></div>
 <p><img alt="Task 2 TCP" src="../task2_tcp.png" /></p>
 <hr />
 <h2 id="3-html-http">Практическое задание 3. Раздача HTML-страницы по HTTP</h2>
 <p><strong>Протокол:</strong> HTTP поверх TCP. HTTP-ответ — это обычный текст в строгом формате: строка статуса, заголовки, пустая строка и тело. Сервер читает <code>index.html</code>, вычисляет <code>Content-Length</code> и отправляет один пакет через тот же сокет, что принял подключение.</p>
 <h3 id="serverpy_2">Сервер (<code>server.py</code>)</h3>
-<pre><code class="language-python">import socket
-import os
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 5002
-HTML_FILE = os.path.join(os.path.dirname(__file__), &quot;index.html&quot;)
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5002</span>
+<span class="n">HTML_FILE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">"index.html"</span><span class="p">)</span>
 
-def build_http_response(body: str) -&gt; bytes:
-    body_bytes = body.encode(&quot;utf-8&quot;)
-    headers = (
-        &quot;HTTP/1.1 200 OK\r\n&quot;
-        &quot;Content-Type: text/html; charset=utf-8\r\n&quot;
-        f&quot;Content-Length: {len(body_bytes)}\r\n&quot;
-        &quot;Connection: close\r\n&quot;
-        &quot;\r\n&quot;
-    )
-    return headers.encode(&quot;utf-8&quot;) + body_bytes
+<span class="k">def</span><span class="w"> </span><span class="nf">build_http_response</span><span class="p">(</span><span class="n">body</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">body_bytes</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"HTTP/1.1 200 OK</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="s2">"Content-Type: text/html; charset=utf-8</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Content-Length: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">body_bytes</span><span class="p">)</span><span class="si">}</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="s2">"Connection: close</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">headers</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">+</span> <span class="n">body_bytes</span>
 
-def main():
-    server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    server_socket.bind((HOST, PORT))
-    server_socket.listen(1)
-    print(f&quot;[SERVER] HTTP server listening on http://{HOST}:{PORT}&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">server_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] HTTP server listening on http://</span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    with open(HTML_FILE, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
-        html_content = f.read()
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">HTML_FILE</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">html_content</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
-    conn, addr = server_socket.accept()
-    with conn:
-        request = conn.recv(4096).decode(errors=&quot;ignore&quot;)
-        response = build_http_response(html_content)
-        conn.sendall(response)
+    <span class="n">conn</span><span class="p">,</span> <span class="n">addr</span> <span class="o">=</span> <span class="n">server_socket</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">conn</span><span class="p">:</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">build_http_response</span><span class="p">(</span><span class="n">html_content</span><span class="p">)</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 
-    server_socket.close()
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="curl">Пример работы (запрос через curl / браузер)</h3>
-<pre><code>$ curl http://127.0.0.1:5002/
+<div class="highlight"><pre><span></span><code>$ curl http://127.0.0.1:5002/
 &lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
+&lt;html lang="en"&gt;
 &lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta charset="UTF-8"&gt;
     &lt;title&gt;Sockets Lab&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1137,7 +1219,7 @@ if __name__ == &quot;__main__&quot;:
     &lt;p&gt;This page was served without using any web framework — just the socket library.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-</code></pre>
+</code></pre></div>
 <p><img alt="Task 3 http" src="../task3_http.png" /></p>
 <hr />
 <h2 id="4-tcp-threading">Практическое задание 4. Многопользовательский чат (TCP + threading)</h2>
@@ -1146,215 +1228,215 @@ if __name__ == &quot;__main__&quot;:
 <p>На стороне клиента также используется поток: один поток слушает входящие сообщения (<code>listen_for_messages</code>), а главный поток обрабатывает ввод пользователя — иначе клиент не смог бы одновременно печатать и получать сообщения.</p>
 <p>Клиент реализован <strong>одним файлом</strong> <code>client.py</code>; несколько пользователей независимо запускают его в разных терминалах — личность пользователя не жёстко закодирована в файле, а вводится при запуске (<code>input("Choose a username: ")</code>).</p>
 <h3 id="serverpy_3">Сервер (<code>server.py</code>)</h3>
-<pre><code class="language-python">import socket
-import threading
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 5003
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5003</span>
 
-clients = {}
-clients_lock = threading.Lock()
+<span class="n">clients</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">clients_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
 
-def broadcast(message: str, exclude_username: str = None):
-    with clients_lock:
-        for username, conn in list(clients.items()):
-            if username == exclude_username:
-                continue
-            try:
-                conn.sendall(message.encode())
-            except OSError:
-                pass
+<span class="k">def</span><span class="w"> </span><span class="nf">broadcast</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">exclude_username</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">username</span><span class="p">,</span> <span class="n">conn</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">clients</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">username</span> <span class="o">==</span> <span class="n">exclude_username</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">conn</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>
 
-def handle_client(conn: socket.socket, addr):
-    username = None
-    try:
-        username = conn.recv(1024).decode().strip()
-        with clients_lock:
-            clients[username] = conn
-        broadcast(f&quot;*** {username} has joined the chat ***&quot;, exclude_username=username)
+<span class="k">def</span><span class="w"> </span><span class="nf">handle_client</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">,</span> <span class="n">addr</span><span class="p">):</span>
+    <span class="n">username</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">username</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
+            <span class="n">clients</span><span class="p">[</span><span class="n">username</span><span class="p">]</span> <span class="o">=</span> <span class="n">conn</span>
+        <span class="n">broadcast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"*** </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2"> has joined the chat ***"</span><span class="p">,</span> <span class="n">exclude_username</span><span class="o">=</span><span class="n">username</span><span class="p">)</span>
 
-        while True:
-            data = conn.recv(1024)
-            if not data:
-                break
-            text = data.decode().strip()
-            if text == &quot;/quit&quot;:
-                break
-            broadcast(f&quot;{username}: {text}&quot;, exclude_username=username)
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">text</span> <span class="o">==</span> <span class="s2">"/quit"</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">broadcast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">exclude_username</span><span class="o">=</span><span class="n">username</span><span class="p">)</span>
 
-    except (ConnectionResetError, OSError):
-        pass
-    finally:
-        if username:
-            with clients_lock:
-                clients.pop(username, None)
-            broadcast(f&quot;*** {username} has left the chat ***&quot;, exclude_username=username)
-        conn.close()
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ConnectionResetError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">username</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
+                <span class="n">clients</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">broadcast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"*** </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2"> has left the chat ***"</span><span class="p">,</span> <span class="n">exclude_username</span><span class="o">=</span><span class="n">username</span><span class="p">)</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-def main():
-    server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    server_socket.bind((HOST, PORT))
-    server_socket.listen()
-    print(f&quot;[SERVER] Chat server listening on {HOST}:{PORT}&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">server_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">listen</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Chat server listening on </span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    while True:
-        conn, addr = server_socket.accept()
-        thread = threading.Thread(target=handle_client, args=(conn, addr), daemon=True)
-        thread.start()
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">conn</span><span class="p">,</span> <span class="n">addr</span> <span class="o">=</span> <span class="n">server_socket</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+        <span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">handle_client</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">addr</span><span class="p">),</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="clientpy_2">Клиент (<code>client.py</code>)</h3>
-<pre><code class="language-python">import socket
-import threading
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 
-SERVER_HOST = &quot;127.0.0.1&quot;
-SERVER_PORT = 5003
+<span class="n">SERVER_HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">SERVER_PORT</span> <span class="o">=</span> <span class="mi">5003</span>
 
-def listen_for_messages(sock: socket.socket):
-    while True:
-        try:
-            data = sock.recv(1024)
-        except OSError:
-            break
-        if not data:
-            print(&quot;\n[CLIENT] Disconnected from server.&quot;)
-            break
-        print(f&quot;\n{data.decode()}\nYou: &quot;, end=&quot;&quot;, flush=True)
+<span class="k">def</span><span class="w"> </span><span class="nf">listen_for_messages</span><span class="p">(</span><span class="n">sock</span><span class="p">:</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">sock</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">[CLIENT] Disconnected from server."</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="si">}</span><span class="se">\n</span><span class="s2">You: "</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-def main():
-    client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    client_socket.connect((SERVER_HOST, SERVER_PORT))
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">client_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">connect</span><span class="p">((</span><span class="n">SERVER_HOST</span><span class="p">,</span> <span class="n">SERVER_PORT</span><span class="p">))</span>
 
-    username = input(&quot;Choose a username: &quot;).strip()
-    client_socket.sendall(username.encode())
+    <span class="n">username</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Choose a username: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">username</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
 
-    receiver = threading.Thread(target=listen_for_messages, args=(client_socket,), daemon=True)
-    receiver.start()
+    <span class="n">receiver</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">listen_for_messages</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">client_socket</span><span class="p">,),</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">receiver</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
-    print(&quot;Connected. Type a message and press Enter. Type /quit to leave.&quot;)
-    while True:
-        text = input(&quot;You: &quot;)
-        client_socket.sendall(text.encode())
-        if text.strip() == &quot;/quit&quot;:
-            break
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Connected. Type a message and press Enter. Type /quit to leave."</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"You: "</span><span class="p">)</span>
+        <span class="n">client_socket</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"/quit"</span><span class="p">:</span>
+            <span class="k">break</span>
 
-    client_socket.close()
+    <span class="n">client_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="_3">Пример работы (проверено двумя одновременными подключениями)</h3>
-<pre><code>Alice sees: *** Abdelaziz has joined the chat ***
+<div class="highlight"><pre><span></span><code>Alice sees: *** Abdelaziz has joined the chat ***
 Abdelaziz receives: Alice: Hey
 Alice receives: Abdelaziz: Hey
-</code></pre>
-<pre><code>[SERVER] Chat server listening on 127.0.0.1:5003
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>[SERVER] Chat server listening on 127.0.0.1:5003
 [SERVER] Alice joined from ('127.0.0.1', 60964)
 [SERVER] Alice: Hey
 [SERVER] Abdelaziz joined from ('127.0.0.1', 60996)
 [SERVER] Abdelaziz: Hey
 [SERVER] Alice left
 [SERVER] Abdelaziz left
-</code></pre>
+</code></pre></div>
 <p><img alt="Task 4 CHAT" src="../task4_chat.png" /></p>
 <hr />
 <h2 id="5-getpost">Практическое задание 5. Простой веб-сервер (GET/POST)</h2>
 <p><strong>Протокол:</strong> HTTP поверх TCP, реализован вручную (без <code>http.server</code>). Сервер разбирает первую строку запроса, чтобы определить метод (<code>GET</code>/<code>POST</code>) и путь, а для <code>POST</code> дополнительно читает тело запроса после заголовков.</p>
 <p><strong>Структура данных:</strong> словарь <code>{subject: [grade, grade, ...]}</code> — оценки группируются по дисциплине. При повторной отправке оценки по уже существующему предмету она добавляется в список этого предмета, а не создаёт новую строку.</p>
 <h3 id="serverpy_4">Сервер (<code>server.py</code>)</h3>
-<pre><code class="language-python">import socket
-from urllib.parse import parse_qs
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_qs</span>
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 5004
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5004</span>
 
-grades = {}
+<span class="n">grades</span> <span class="o">=</span> <span class="p">{}</span>
 
-def render_page() -&gt; str:
-    rows = &quot;&quot;
-    for subject, grade_list in grades.items():
-        rows += f&quot;&lt;tr&gt;&lt;td&gt;{subject}&lt;/td&gt;&lt;td&gt;{', '.join(str(g) for g in grade_list)}&lt;/td&gt;&lt;/tr&gt;\n&quot;
+<span class="k">def</span><span class="w"> </span><span class="nf">render_page</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">grade_list</span> <span class="ow">in</span> <span class="n">grades</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"&lt;tr&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">grade_list</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;</span><span class="se">\n</span><span class="s2">"</span>
 
-    return f&quot;&quot;&quot;&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Grades Journal&lt;/title&gt;&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Grades Journal&lt;/h1&gt;
-    &lt;table border=&quot;1&quot; cellpadding=&quot;6&quot;&gt;
-        &lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Grades&lt;/th&gt;&lt;/tr&gt;
-        {rows if rows else '&lt;tr&gt;&lt;td colspan=&quot;2&quot;&gt;No grades yet&lt;/td&gt;&lt;/tr&gt;'}
-    &lt;/table&gt;
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"""&lt;!DOCTYPE html&gt;</span>
+<span class="s2">&lt;html lang="en"&gt;</span>
+<span class="s2">&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Grades Journal&lt;/title&gt;&lt;/head&gt;</span>
+<span class="s2">&lt;body&gt;</span>
+<span class="s2">    &lt;h1&gt;Grades Journal&lt;/h1&gt;</span>
+<span class="s2">    &lt;table border="1" cellpadding="6"&gt;</span>
+<span class="s2">        &lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Grades&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="s2">        </span><span class="si">{</span><span class="n">rows</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">rows</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'&lt;tr&gt;&lt;td colspan="2"&gt;No grades yet&lt;/td&gt;&lt;/tr&gt;'</span><span class="si">}</span>
+<span class="s2">    &lt;/table&gt;</span>
 
-    &lt;h2&gt;Add a grade&lt;/h2&gt;
-    &lt;form method=&quot;POST&quot; action=&quot;/&quot;&gt;
-        &lt;input type=&quot;text&quot; name=&quot;subject&quot; placeholder=&quot;Subject&quot; required&gt;
-        &lt;input type=&quot;number&quot; name=&quot;grade&quot; placeholder=&quot;Grade&quot; required&gt;
-        &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
-    &lt;/form&gt;
-&lt;/body&gt;
-&lt;/html&gt;&quot;&quot;&quot;
+<span class="s2">    &lt;h2&gt;Add a grade&lt;/h2&gt;</span>
+<span class="s2">    &lt;form method="POST" action="/"&gt;</span>
+<span class="s2">        &lt;input type="text" name="subject" placeholder="Subject" required&gt;</span>
+<span class="s2">        &lt;input type="number" name="grade" placeholder="Grade" required&gt;</span>
+<span class="s2">        &lt;button type="submit"&gt;Submit&lt;/button&gt;</span>
+<span class="s2">    &lt;/form&gt;</span>
+<span class="s2">&lt;/body&gt;</span>
+<span class="s2">&lt;/html&gt;"""</span>
 
-def build_response(status_line: str, body: str) -&gt; bytes:
-    body_bytes = body.encode(&quot;utf-8&quot;)
-    headers = (
-        f&quot;{status_line}\r\n&quot;
-        &quot;Content-Type: text/html; charset=utf-8\r\n&quot;
-        f&quot;Content-Length: {len(body_bytes)}\r\n&quot;
-        &quot;Connection: close\r\n&quot;
-        &quot;\r\n&quot;
-    )
-    return headers.encode(&quot;utf-8&quot;) + body_bytes
+<span class="k">def</span><span class="w"> </span><span class="nf">build_response</span><span class="p">(</span><span class="n">status_line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">body_bytes</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">status_line</span><span class="si">}</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="s2">"Content-Type: text/html; charset=utf-8</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Content-Length: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">body_bytes</span><span class="p">)</span><span class="si">}</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="s2">"Connection: close</span><span class="se">\r\n</span><span class="s2">"</span>
+        <span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">headers</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">+</span> <span class="n">body_bytes</span>
 
-def handle_request(request_text: str) -&gt; bytes:
-    lines = request_text.split(&quot;\r\n&quot;)
-    method, path, _ = lines[0].split(&quot; &quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">handle_request</span><span class="p">(</span><span class="n">request_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">request_text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">method</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
 
-    if method == &quot;GET&quot;:
-        return build_response(&quot;HTTP/1.1 200 OK&quot;, render_page())
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">build_response</span><span class="p">(</span><span class="s2">"HTTP/1.1 200 OK"</span><span class="p">,</span> <span class="n">render_page</span><span class="p">())</span>
 
-    elif method == &quot;POST&quot;:
-        header_part, _, body = request_text.partition(&quot;\r\n\r\n&quot;)
-        fields = parse_qs(body)
-        subject = fields.get(&quot;subject&quot;, [&quot;&quot;])[0].strip()
-        grade = fields.get(&quot;grade&quot;, [&quot;&quot;])[0].strip()
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
+        <span class="n">header_part</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">request_text</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"</span><span class="se">\r\n\r\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+        <span class="n">subject</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subject"</span><span class="p">,</span> <span class="p">[</span><span class="s2">""</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">grade</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grade"</span><span class="p">,</span> <span class="p">[</span><span class="s2">""</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-        if subject and grade:
-            grades.setdefault(subject, []).append(grade)
+        <span class="k">if</span> <span class="n">subject</span> <span class="ow">and</span> <span class="n">grade</span><span class="p">:</span>
+            <span class="n">grades</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span>
 
-        return build_response(&quot;HTTP/1.1 200 OK&quot;, render_page())
+        <span class="k">return</span> <span class="n">build_response</span><span class="p">(</span><span class="s2">"HTTP/1.1 200 OK"</span><span class="p">,</span> <span class="n">render_page</span><span class="p">())</span>
 
-    else:
-        return build_response(&quot;HTTP/1.1 405 Method Not Allowed&quot;, &quot;&lt;h1&gt;405 Method Not Allowed&lt;/h1&gt;&quot;)
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">build_response</span><span class="p">(</span><span class="s2">"HTTP/1.1 405 Method Not Allowed"</span><span class="p">,</span> <span class="s2">"&lt;h1&gt;405 Method Not Allowed&lt;/h1&gt;"</span><span class="p">)</span>
 
-def main():
-    server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    server_socket.bind((HOST, PORT))
-    server_socket.listen()
-    print(f&quot;[SERVER] Grades web server listening on http://{HOST}:{PORT}&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">server_socket</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="n">server_socket</span><span class="o">.</span><span class="n">listen</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SERVER] Grades web server listening on http://</span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    while True:
-        conn, addr = server_socket.accept()
-        with conn:
-            request = conn.recv(8192).decode(errors=&quot;ignore&quot;)
-            if not request:
-                continue
-            response = handle_request(request)
-            conn.sendall(response)
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">conn</span><span class="p">,</span> <span class="n">addr</span> <span class="o">=</span> <span class="n">server_socket</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">request</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">8192</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">request</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">handle_request</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+            <span class="n">conn</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 <h3 id="_4">Пример работы</h3>
 <p>Отправлено: <code>Math=5</code>, <code>Math=4</code>, <code>Physics=3</code> (POST), затем GET <code>/</code>:</p>
-<pre><code>[SERVER] Grades web server listening on http://127.0.0.1:5004
+<div class="highlight"><pre><span></span><code>[SERVER] Grades web server listening on http://127.0.0.1:5004
 [SERVER] Added grade 5 for Math. Journal: {'Math': ['5']}
 [SERVER] Added grade 4 for Math. Journal: {'Math': ['5', '4']}
 [SERVER] Added grade 3 for Physics. Journal: {'Math': ['5', '4'], 'Physics': ['3']}
-</code></pre>
+</code></pre></div>
 <p>Итоговая страница:</p>
 <table>
 <thead>
@@ -1427,10 +1509,10 @@ if __name__ == &quot;__main__&quot;:
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
