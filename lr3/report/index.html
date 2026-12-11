@@ -62,7 +62,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#postgresql" class="md-skip">
+        <a href="#no3-django-rest-framework" class="md-skip">
           Перейти к содержанию
         </a>
       
@@ -443,6 +443,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -459,6 +477,119 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверки при заселении
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Авторизация (Djoser)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Эндпоинты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Эндпоинты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Операции администратора
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные GET-запросы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитика
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -492,6 +623,108 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверки при заселении
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Авторизация (Djoser)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Эндпоинты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Эндпоинты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Операции администратора
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные GET-запросы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитика
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -507,55 +740,252 @@
 
 
 
-<p>DJANGO_SECRET_KEY=change-me
-DJANGO_DEBUG=1
-DB_NAME=hotel_db
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_HOST=localhost
-DB_PORT=5432</p>
-<h1 id="postgresql">для быстрого запуска без PostgreSQL (только для разработки и тестов):</h1>
-<h1 id="use_sqlite1">USE_SQLITE=1</h1>
-<p><strong>pycache</strong>/
-*.pyc
-venv/
-.venv/
-.env
-db.sqlite3
-site/
-.idea/
-.vscode/</p>
-<h1 id="usrbinenv-python">!/usr/bin/env python</h1>
-<p>import os
-import sys</p>
-<p>def main():
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "hotel_project.settings")
-    from django.core.management import execute_from_command_line
-    execute_from_command_line(sys.argv)</p>
-<p>if <strong>name</strong> == "<strong>main</strong>":
-    main()</p>
-<h1 id="3-django-drf-djoser-postgresql">ЛР3 — Администратор гостиницы (Django + DRF + Djoser + PostgreSQL)</h1>
-<p>Описание модели, эндпоинтов и запуска — в <code>docs/laboratory_work_3.md</code>.</p>
-<h2 id="mkdocs">Добавить страницу в MkDocs</h2>
-<p>В <code>mkdocs.yml</code> репозитория:</p>
-<p><div class="highlight"><pre><span></span><code><span class="nt">nav</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">ЛР3. Django REST Framework</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">laboratory_work_3.md</span>
-
-<span class="c1"># нужно только для схемы mermaid (тема material)</span>
-<span class="nt">markdown_extensions</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-<span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-<span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
+<h1 id="no3-django-rest-framework">Лабораторная работа №3. Django REST Framework</h1>
+<p><strong>Вариант 1 — «Администратор гостиницы».</strong> Серверная часть на Django, Django REST Framework и Djoser, база данных — PostgreSQL.</p>
+<h2 id="_1">Модель данных</h2>
+<p>Схема взята из согласованного документа, с одним изменением: в одном заселении может участвовать несколько клиентов. Поэтому <code>guest_id</code> убран из <code>stay</code>, а связь «заселение — клиент» вынесена в отдельную таблицу <code>stay_guest</code> (M:N).</p>
+<pre class="mermaid"><code>erDiagram
+    room_type ||--o{ room : "определяет"
+    floor ||--o{ room : "включает"
+    room ||--o{ stay : "занимается"
+    stay ||--|{ stay_guest : "состоит из"
+    guest ||--o{ stay_guest : "проживает"
+    employee ||--o{ cleaning_schedule : "убирает"
+    floor ||--o{ cleaning_schedule : "убирается по"</code></pre>
+<table>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Назначение</th>
+<th>Основные поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>room_type</code></td>
+<td>тип номера</td>
+<td><code>name</code>, <code>places</code> (1–3), <code>price_per_day</code></td>
+</tr>
+<tr>
+<td><code>floor</code></td>
+<td>этаж</td>
+<td><code>number</code></td>
+</tr>
+<tr>
+<td><code>room</code></td>
+<td>номер</td>
+<td><code>room_type</code>, <code>floor</code>, <code>room_number</code>, <code>phone</code></td>
+</tr>
+<tr>
+<td><code>guest</code></td>
+<td>клиент</td>
+<td><code>passport</code>, ФИО, <code>city</code></td>
+</tr>
+<tr>
+<td><code>stay</code></td>
+<td>заселение</td>
+<td><code>room</code>, <code>check_in</code>, <code>check_out</code> (пусто — ещё проживают)</td>
+</tr>
+<tr>
+<td><code>stay_guest</code></td>
+<td>клиенты в заселении</td>
+<td><code>stay</code>, <code>guest</code></td>
+</tr>
+<tr>
+<td><code>employee</code></td>
+<td>служащий</td>
+<td>ФИО, <code>hired_at</code>, <code>fired_at</code>, <code>is_active</code></td>
+</tr>
+<tr>
+<td><code>cleaning_schedule</code></td>
+<td>расписание уборки</td>
+<td><code>employee</code>, <code>floor</code>, <code>weekday</code> (1–7)</td>
+</tr>
+</tbody>
+</table>
+<p>Что ограничено на уровне базы:</p>
+<ul>
+<li><code>UNIQUE (employee, weekday)</code> в <code>cleaning_schedule</code> — в один день служащий убирает один этаж;</li>
+<li><code>UNIQUE (stay, guest)</code> в <code>stay_guest</code> — клиент не может быть в одном заселении дважды;</li>
+<li><code>CHECK (check_out &gt;= check_in)</code> в <code>stay</code>;</li>
+<li>внешние ключи на <code>room_type</code>, <code>floor</code>, <code>room</code>, <code>guest</code> — <code>PROTECT</code>, поэтому удалить номер или клиента с историей проживаний нельзя (API отвечает <code>409</code>). Расписание удаляется вместе со служащим (<code>CASCADE</code>).</li>
+</ul>
+<p>Связи в Django (<code>related_name</code>): <code>Floor.rooms</code>, <code>RoomType.rooms</code>, <code>Room.stays</code>, <code>Guest.stays</code> (M2M через <code>StayGuest</code>), <code>Employee.schedule</code>, <code>Floor.cleaning_schedule</code>.</p>
+<h2 id="_2">Проверки при заселении</h2>
+<p>Их делает <code>StaySerializer.validate()</code>:</p>
+<ol>
+<li>клиентов не больше, чем мест в номере (<code>room_type.places</code>);</li>
+<li>номер не занят в этот период;</li>
+<li>ни один из клиентов в этот период не живёт в другом номере.</li>
+</ol>
+<p>Периоды считаются пересекающимися, если одно заселение началось раньше конца другого и закончилось позже его начала, так что заехать в день выезда предыдущих жильцов можно.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">overlapping</span><span class="p">():</span>
+    <span class="n">qs</span> <span class="o">=</span> <span class="n">Stay</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">inst</span><span class="p">:</span>
+        <span class="n">qs</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">inst</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+    <span class="n">qs</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">check_out__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">check_out__gt</span><span class="o">=</span><span class="n">check_in</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">check_out</span><span class="p">:</span>
+        <span class="n">qs</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">check_in__lt</span><span class="o">=</span><span class="n">check_out</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qs</span>
 </code></pre></div>
-Django&gt;=5.2,&lt;5.3
-djangorestframework&gt;=3.15
-djoser&gt;=2.3
-psycopg2-binary&gt;=2.9
-mkdocs&gt;=1.6
-python-dotenv</p>
+<h2 id="djoser">Авторизация (Djoser)</h2>
+<p>Используется токен-авторизация. Все эндпоинты <code>/api/</code> требуют заголовок <code>Authorization: Token &lt;токен&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/auth/users/</code></td>
+<td>регистрация (<code>username</code>, <code>password</code>)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/login/</code></td>
+<td>получить токен</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/logout/</code></td>
+<td>удалить токен</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/auth/users/me/</code></td>
+<td>данные текущего пользователя</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">Эндпоинты</h2>
+<p>CRUD (<code>GET</code> список, <code>POST</code>, <code>GET/PUT/PATCH/DELETE</code> по <code>{id}</code>) есть у: <code>/api/room-types/</code>, <code>/api/floors/</code>, <code>/api/rooms/</code>, <code>/api/guests/</code>, <code>/api/stays/</code>, <code>/api/employees/</code>, <code>/api/cleaning-schedule/</code>. У номеров, клиентов и служащих работают <code>?search=</code>.</p>
+<h3 id="_4">Операции администратора</h3>
+<table>
+<thead>
+<tr>
+<th>Операция</th>
+<th>Запрос</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Поселить клиентов</td>
+<td><code>POST /api/stays/</code> — <code>{"room": 1, "guests": [1, 2], "check_in": "2026-12-01"}</code></td>
+</tr>
+<tr>
+<td>Выселить</td>
+<td><code>POST /api/stays/{id}/check-out/</code> — необязательно <code>{"check_out": "2026-12-05"}</code>, по умолчанию сегодня</td>
+</tr>
+<tr>
+<td>Принять служащего</td>
+<td><code>POST /api/employees/</code></td>
+</tr>
+<tr>
+<td>Уволить</td>
+<td><code>POST /api/employees/{id}/fire/</code> — ставит <code>fired_at</code> и <code>is_active = false</code></td>
+</tr>
+<tr>
+<td>Изменить расписание</td>
+<td><code>POST/PATCH/DELETE /api/cleaning-schedule/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-">Вложенные GET-запросы</h3>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Связь</th>
+<th>Что возвращает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/floors/{id}/rooms/</code></td>
+<td>1:N</td>
+<td>номера этажа, внутри тип и этаж</td>
+</tr>
+<tr>
+<td><code>/api/rooms/{id}/stays/</code></td>
+<td>1:N</td>
+<td>проживания в номере, внутри клиенты</td>
+</tr>
+<tr>
+<td><code>/api/guests/{id}/stays/</code></td>
+<td>M:N</td>
+<td>проживания клиента, внутри номер и все его соседи по заселению</td>
+</tr>
+<tr>
+<td><code>/api/employees/{id}/schedule/</code></td>
+<td>1:N</td>
+<td>расписание уборки, внутри этаж и название дня</td>
+</tr>
+<tr>
+<td><code>/api/rooms/free/</code></td>
+<td>—</td>
+<td>свободные номера и их количество</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">Аналитика</h3>
+<table>
+<thead>
+<tr>
+<th>Запрос из задания</th>
+<th>Эндпоинт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Клиенты, жившие в номере в период</td>
+<td><code>GET /api/rooms/{id}/guests/?date_from=2026-01-01&amp;date_to=2026-03-31</code></td>
+</tr>
+<tr>
+<td>Сколько клиентов из города</td>
+<td><code>GET /api/analytics/guests-by-city/?city=Москва</code> (без <code>city</code> — по всем городам)</td>
+</tr>
+<tr>
+<td>Кто убирал номер клиента в день недели</td>
+<td><code>GET /api/analytics/cleaners/?guest=1&amp;weekday=3</code></td>
+</tr>
+<tr>
+<td>Сколько свободных номеров</td>
+<td><code>GET /api/rooms/free/</code></td>
+</tr>
+<tr>
+<td>Клиенты, жившие в те же дни, что заданный</td>
+<td><code>GET /api/analytics/cohabitants/?guest=1&amp;date_from=...&amp;date_to=...</code></td>
+</tr>
+<tr>
+<td>Отчёт за квартал</td>
+<td><code>GET /api/reports/quarterly/?quarter=1&amp;year=2026</code></td>
+</tr>
+</tbody>
+</table>
+<p>В отчёте за квартал по каждому номеру считаются клиенты, ночи и доход (ночи × цена в сутки; у ещё не выселенных ночи считаются до сегодняшнего дня), плюс число номеров на каждом этаже и итоговые суммы по гостинице. Год по умолчанию — текущий.</p>
+<p>Фильтр по периоду вынесен в одну функцию, чтобы условия на <code>check_in</code> и <code>check_out</code> всегда относились к одному и тому же заселению:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">period_q</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">Q</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">end</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">&amp;=</span> <span class="n">Q</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">check_in__lte"</span><span class="p">:</span> <span class="n">end</span><span class="p">})</span>
+    <span class="k">if</span> <span class="n">start</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">&amp;=</span> <span class="n">Q</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">check_out__isnull"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">check_out__gte"</span><span class="p">:</span> <span class="n">start</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">q</span>
+</code></pre></div>
+<h2 id="_6">Запуск</h2>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env<span class="w">        </span><span class="c1"># и задать параметры PostgreSQL</span>
+createdb<span class="w"> </span>hotel_db
+python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+python<span class="w"> </span>manage.py<span class="w"> </span>runserver
+</code></pre></div>
+<p>Тесты: <code>python manage.py test</code> (при <code>USE_SQLITE=1</code> работают без PostgreSQL).</p>
 
 
 
